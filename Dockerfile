@@ -1,17 +1,11 @@
-# Use official Playwright base image
-FROM mcr.microsoft.com/playwright:v1.43.1
+# Playwright image with browsers preinstalled – keep the version in sync with package.json
+FROM mcr.microsoft.com/playwright:v1.56.1-noble
 
-# Set working directory
 WORKDIR /app
 
-# Copy project files
+COPY package.json package-lock.json* ./
+RUN npm ci
+
 COPY . .
 
-# Install dependencies
-RUN npm install
-
-# Run Playwright install to ensure browsers are available
-RUN npx playwright install --with-deps
-
-# Default command: run tests
 CMD ["npx", "playwright", "test"]
